@@ -8,6 +8,7 @@
         {
           "id": "group/max",
           "name": "Max",
+          "reasoning": true,
           "input": [
             "text"
           ],
@@ -17,6 +18,7 @@
         {
           "id": "group/pro",
           "name": "Pro",
+          "reasoning": true,
           "input": [
             "text",
             "image"
@@ -27,6 +29,7 @@
         {
           "id": "group/flash",
           "name": "Flash",
+          "reasoning": true,
           "input": [
             "text",
             "image"
@@ -37,6 +40,7 @@
         {
           "id": "group/lite",
           "name": "Lite",
+          "reasoning": true,
           "input": [
             "text",
             "image"
