@@ -2,56 +2,20 @@
   "lastChangelogVersion": "1.7.0",
   "theme": "tokyo-night",
   "defaultProvider": "groveer",
-  "defaultModel": "group/max",
+  "defaultModel": "group/pro",
   "defaultThinkingLevel": "high",
   "defaultTools": [
-    "+codemode",
     "+ls"
   ],
   "packages": [
     "npm:@spences10/pi-themes",
-    "npm:@zhuyanqi/pi-lazy",
     "npm:billion-context",
-    {
-      "source": "npm:pi-web-access",
-      "extensions": []
-    },
-    {
-      "source": "npm:@dietrichgebert/ponytail",
-      "extensions": []
-    },
-    {
-      "source": "npm:@getpipher/vision",
-      "extensions": []
-    },
-    {
-      "source": "npm:@ff-labs/pi-fff",
-      "extensions": []
-    },
-    {
-      "source": "npm:pi-input-history",
-      "extensions": []
-    },
-    {
-      "source": "npm:@juicesharp/rpiv-todo",
-      "extensions": []
-    },
-    {
-      "source": "npm:@juicesharp/rpiv-ask-user-question",
-      "extensions": []
-    },
-    {
-      "source": "npm:@plannotator/pi-extension",
-      "extensions": []
-    },
-    {
-      "source": "npm:pi-ssh-remote",
-      "extensions": []
-    },
-    {
-      "source": "npm:@ian-pascoe/pi-lsp",
-      "extensions": []
-    }
+    "npm:@ff-labs/pi-fff",
+    "npm:pi-input-history",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-ssh-remote",
+    "npm:@ian-pascoe/pi-lsp"
   ],
   "lsp": {
     "includeHintDiagnostics": false,
@@ -138,6 +102,7 @@
   "extensions": [],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@zhuyanqi/pi-lazy\",\"scope\":\"user\"}": "0.6.6"
+    "{\"source\":\"npm:@zhuyanqi/pi-lazy\",\"scope\":\"user\"}": "0.7.0",
+    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.16"
   }
 }

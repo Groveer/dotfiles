@@ -1,3 +1,20 @@
 {
-  "mcpServers": {}
+  "mcpServers": {
+    "magpie": {
+      "type": "http",
+      "url": "https://api.groveer.com/mcp/magpie/hub",
+      "headers": {
+        "Authorization": "Bearer ${AI_API_KEY}"
+      },
+      "description": "Magpie hub: serves skills and proxies other MCP servers. It carries its own list of skills and proxied tools, which changes over time — call get_skill / describeNamespace to see the current one instead of assuming."
+    },
+    "web-search": {
+      "type": "http",
+      "url": "https://api.groveer.com/mcp/magpie/web-search",
+      "headers": {
+        "Authorization": "Bearer ${AI_API_KEY}"
+      },
+      "description": "Web search and page fetch: web_search (search the web) and web_fetch (read a page by URL)."
+    }
+  }
 }
