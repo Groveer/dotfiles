@@ -6,7 +6,7 @@
       "headers": {
         "Authorization": "Bearer ${AI_API_KEY}"
       },
-      "description": "Magpie hub: serves skills and proxies other MCP servers. It carries its own list of skills and proxied tools, which changes over time — call get_skill / describeNamespace to see the current one instead of assuming."
+      "description": "Magpie hub skills and proxied MCP tools. Before a task list skills with get_skill and load a matching skill. An explicitly named skill wins. If none matches proceed without one."
     },
     "web-search": {
       "type": "http",
