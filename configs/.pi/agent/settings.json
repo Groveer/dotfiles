@@ -1,8 +1,8 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "theme": "tokyo-night",
   "defaultProvider": "groveer",
-  "defaultModel": "group/pro",
+  "defaultModel": "group/lite",
   "defaultThinkingLevel": "high",
   "defaultTools": [
     "+ls"
@@ -15,7 +15,8 @@
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-ssh-remote",
-    "npm:@ian-pascoe/pi-lsp"
+    "npm:@ian-pascoe/pi-lsp",
+    "npm:pi-dynamic-workflows"
   ],
   "lsp": {
     "includeHintDiagnostics": false,
