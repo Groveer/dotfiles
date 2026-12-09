@@ -14,96 +14,12 @@
     "npm:pi-input-history",
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:pi-ssh-remote",
-    "npm:@ian-pascoe/pi-lsp",
-    "npm:pi-dynamic-workflows"
+    "npm:pi-ssh-remote"
   ],
-  "lsp": {
-    "includeHintDiagnostics": false,
-    "timeouts": {
-      "initializeMs": 60000,
-      "workspaceRequestMs": 30000
-    },
-    "servers": {
-      "clangd": {
-        "command": "clangd",
-        "args": [
-          "--background-index",
-          "--enable-config",
-          "--pch-storage=memory",
-          "--clang-tidy",
-          "--all-scopes-completion",
-          "--header-insertion=never",
-          "--limit-references=3000",
-          "--limit-results=350",
-          "--log=error"
-        ],
-        "languages": [
-          {
-            "extensions": [
-              ".c",
-              ".h"
-            ],
-            "languageId": "c"
-          },
-          {
-            "extensions": [
-              ".cpp",
-              ".cc",
-              ".cxx",
-              ".hpp",
-              ".hh",
-              ".hxx",
-              ".ipp",
-              ".inl"
-            ],
-            "languageId": "cpp"
-          }
-        ],
-        "rootMarkers": [
-          ".clangd",
-          "compile_commands.json",
-          "compile_flags.txt"
-        ],
-        "requireRootMarker": true,
-        "maxConcurrentDiagnostics": 2
-      },
-      "rust-analyzer": {
-        "command": "rust-analyzer",
-        "languages": [
-          {
-            "extensions": [
-              ".rs"
-            ],
-            "languageId": "rust"
-          }
-        ],
-        "rootMarkers": [
-          "Cargo.toml"
-        ],
-        "workspaceRootMarkers": [
-          "Cargo.lock"
-        ],
-        "requireRootMarker": true,
-        "maxConcurrentDiagnostics": 1,
-        "settings": {
-          "rust-analyzer": {
-            "check": {
-              "command": "clippy"
-            },
-            "cargo": {
-              "allFeatures": true
-            }
-          }
-        }
-      }
-    }
-  },
   "tuiMode": "fullscreen",
   "extensions": [],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@zhuyanqi/pi-lazy\",\"scope\":\"user\"}": "0.7.0",
     "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.16"
   }
 }
