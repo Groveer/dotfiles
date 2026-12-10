@@ -46,6 +46,17 @@
           ],
           "contextWindow": 256000,
           "maxTokens": 65535
+        },
+        {
+          "id": "group/test",
+          "name": "Test",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65535
         }
       ]
     }

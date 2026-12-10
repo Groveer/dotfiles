@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "theme": "tokyo-night",
   "defaultProvider": "groveer",
   "defaultModel": "group/lite",
@@ -14,7 +14,8 @@
     "npm:pi-input-history",
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:pi-ssh-remote"
+    "npm:pi-ssh-remote",
+    "npm:pi-dynamic-workflows"
   ],
   "tuiMode": "fullscreen",
   "extensions": [],
