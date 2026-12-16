@@ -44,7 +44,7 @@
             "text",
             "image"
           ],
-          "contextWindow": 256000,
+          "contextWindow": 512000,
           "maxTokens": 65535
         },
         {

@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "tokyo-night",
   "defaultProvider": "groveer",
   "defaultModel": "group/lite",
@@ -21,6 +21,7 @@
   "extensions": [],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.16"
-  }
+    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.17"
+  },
+  "radiusIntroShown": true
 }
