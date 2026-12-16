@@ -15,6 +15,7 @@
 [delta]
 	navigate = true
 	dark = true
+	side-by-side = true
 [merge]
 	conflictStyle = zdiff3
 [credential "https://github.com"]
