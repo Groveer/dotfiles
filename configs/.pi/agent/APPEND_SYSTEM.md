@@ -5,7 +5,7 @@ Keep code, paths, commands and errors untranslated.
 
 ## Magpie skills and tools
 
-magpie is the codemode namespace `<ns>`.
+mcp__magpie is the codemode namespace `<ns>`.
 
 1. Discover. Skills: `tools.<ns>__get_skill({})` (names + descriptions).
    Tool APIs: `describeNamespace("<ns>")`, only when unsure which tools exist.
