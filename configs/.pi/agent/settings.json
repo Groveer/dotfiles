@@ -2,7 +2,7 @@
   "lastChangelogVersion": "1.10.0",
   "theme": "tokyo-night",
   "defaultProvider": "groveer",
-  "defaultModel": "group/lite",
+  "defaultModel": "group/flash",
   "defaultThinkingLevel": "high",
   "defaultTools": [
     "+ls"
