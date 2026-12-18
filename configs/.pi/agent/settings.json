@@ -10,12 +10,8 @@
   "packages": [
     "npm:@spences10/pi-themes",
     "npm:billion-context",
-    "npm:@ff-labs/pi-fff",
     "npm:pi-input-history",
-    "npm:@juicesharp/rpiv-todo",
-    "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:pi-ssh-remote",
-    "npm:pi-dynamic-workflows"
+    "npm:pi-ssh-remote"
   ],
   "tuiMode": "fullscreen",
   "extensions": [],

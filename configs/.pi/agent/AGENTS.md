@@ -1,0 +1,1 @@
+- C/C++ builds: if `icecc` exists, use 50 cores.
