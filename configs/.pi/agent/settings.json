@@ -11,7 +11,8 @@
     "npm:@spences10/pi-themes",
     "npm:billion-context",
     "npm:pi-input-history",
-    "npm:pi-ssh-remote"
+    "npm:pi-ssh-remote",
+    "npm:@rokiy/pi-ui"
   ],
   "tuiMode": "fullscreen",
   "extensions": [],
