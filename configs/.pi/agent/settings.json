@@ -12,11 +12,11 @@
     "npm:billion-context",
     "npm:pi-input-history",
     "npm:pi-ssh-remote",
-    "npm:@rokiy/pi-ui"
+    "npm:pi-ui-extension"
   ],
   "tuiMode": "fullscreen",
   "extensions": [],
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.17"
   },
