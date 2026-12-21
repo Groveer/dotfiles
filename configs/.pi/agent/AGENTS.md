@@ -1,1 +1,2 @@
 - C/C++ builds: if `icecc` exists, use 50 cores.
+- if command exists, use `rg` instead of `grep`, `fd` instead of `find`, and `rsync` instead of `scp`.
