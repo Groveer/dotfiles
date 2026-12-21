@@ -88,10 +88,46 @@ pip install pyamdgpuinfo
 2. Run `./config.sh install`, it will initialize env.
 3. Run `chsh -s /bin/zsh`.
 4. Relogin user and run `startde w`.
-5. If there is a conflicting file, delete it manually. run `./config.sh install`
+5. If a target file already exists, `install` moves it into `~/.cache/dotsave-backup/` and continues; nothing needs to be deleted manually.
 
-> [!IMPORTANT]
-> `./config.sh install`**will rm your `~/.bashrc`, please backup your `~/.bashrc` first!**
+> [!NOTE]
+> `./config.sh install` never deletes your files. If a file or directory already exists at the target path, it is moved to `~/.cache/dotsave-backup/<timestamp>/` and kept. Each run gets its own backup directory, so earlier backups are never overwritten.
+>
+> To install only part of the configs, append scopes such as `./config.sh install .pi .ssh`. A scope that does not exist under `configs/` is rejected. `./config.sh dry-run` shows what would happen without touching anything.
+
+## Linking rule
+
+A config is only linked when its program is actually installed. `config.sh` looks up the command from `dict` and requires a real executable file on disk (`command -v` alone is not enough, since it also matches shell builtins such as `[`). If the command is missing, the item is skipped and reported on stderr:
+
+```
+skip   .config/niri (missing niri)
+done: 22 new link(s), 61 entries in ~/.cache/dotsave (33 skipped: missing command)
+```
+
+So installing only `pi` never leaves `~/.cargo` or `~/.config/niri` behind: those links appear the first time you run `./config.sh install` after installing `rustup`/`niri`. Nothing has to be cleaned up by hand.
+
+## Windows
+
+Windows is supported through Git Bash. The catch is that `HOME` is not reliable there: in the current shell it may point at one place while the real profile lives at another (this machine: `HOME=/c/Users/xxx` but the effective profile is `D:\guo`). So `config.sh` resolves the target in this order:
+
+1. `DOTSAVE_HOME` — explicit override, always wins. Use it in tests and in scripts.
+2. `USERPROFILE`, then `HOMEDRIVE`+`HOMEPATH`, then `HOME` — the first one that exists as a directory.
+3. On Linux/macOS: `HOME`.
+
+When the resolved path differs from `HOME`, it says so on stderr (`note: HOME resolved to /d/guo (was /c/Users/xxx)`), so you always know where the links went. Running `./config.sh install .pi` (with a scope) is still recommended on Windows: a full install touches dozens of paths.
+
+Creating symlinks on Windows needs either Developer Mode or an elevated shell; otherwise `install` stops with `symlink was not created as a real link (enable Windows Developer Mode?)`.
+
+`~/.local` is never touched on Windows: Git Bash puts `$HOME/.local/bin` on `PATH`, but symlinks there are not executable, and `$HOME` may resolve to a different drive than the one your tools look at. So `install` skips everything under `.local` silently on Windows (no link, no cache entry, no `missing` warning); Linux/macOS still links `configs/.local/bin/*` file by file.
+
+## Backups
+
+Each `install` writes into its own directory `~/.cache/dotsave-backup/<YYYYmmdd-HHMMSS>-<pid>/`, so earlier backups are never overwritten. They are never deleted automatically — prune them yourself:
+
+```bash
+./config.sh prune       # keep only the most recent backup
+./config.sh prune 3     # keep the 3 most recent
+```
 
 ## Run
 
@@ -107,7 +143,19 @@ git pull --rebase
 
 ## Uninstall
 
-It is easy to rm the symbol, just run `./config.sh uninstall`
+It is easy to rm the symbol, just run `./config.sh uninstall`. A single scope works too, e.g. `./config.sh uninstall .pi`. Backups in `~/.cache/dotsave-backup/` are left untouched.
+
+## Restore
+
+If you want your own files back after an install:
+
+```bash
+./config.sh uninstall                      # remove the symlinks first
+./config.sh restore                        # list the available backups
+./config.sh restore ~/.cache/dotsave-backup/20261219-044850-626   # put them back
+```
+
+`restore` copies the backup back to `$HOME` (the backup itself is kept) and only accepts one specific backup directory under `~/.cache/dotsave-backup/`. If you pass a scope, it must exist in that backup. Existing plain files at the target are skipped, not overwritten; run `./config.sh uninstall` first in that case. Any existing symlink at the target that is not managed by `config.sh` is moved to `~/.cache/dotsave-quarantine/<timestamp>-<pid>/` first; that quarantine directory is never pruned automatically, so clean it up manually if you no longer need those links.
 
 ## Nix & home-manager
 
