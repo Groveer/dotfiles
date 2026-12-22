@@ -9,8 +9,8 @@
       },
       "models": [
         {
-          "id": "group/max",
-          "name": "Max",
+          "id": "group/ultra",
+          "name": "Ultra",
           "reasoning": true,
           "input": [
             "text"
