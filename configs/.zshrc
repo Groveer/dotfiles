@@ -204,3 +204,21 @@ fi
 # eval "$(zellij setup --generate-auto-start zsh)"
 
 export OLLAMA_MODELS=$HOME/Documents/ollama/models
+
+# pi: bun 安装的 pi 的 bin shebang 是 `#!/usr/bin/env node`，
+# 所以 bin/pi 必须是由 pi-fix 生成的 bun shim。`bun install -g` / `bun update -g`
+# 会把它重写成软链 —— 每次全局安装/更新后立即重新生成。
+# 需要用原始 bun 时：command bun ...（反斜杠 \bun 只屏蔽 alias，不屏蔽函数）
+bun() {
+    command bun "$@"
+    local rc=$?
+    case " $* " in
+        *" -g "*|*" --global "*)
+            if [ -x "$HOME/.local/bin/pi-fix" ] && [ -d "$HOME/.cache/.bun/bin" ]; then
+                "$HOME/.local/bin/pi-fix" --check >/dev/null 2>&1 \
+                    || "$HOME/.local/bin/pi-fix" --quiet || true
+            fi
+            ;;
+    esac
+    return $rc
+}
