@@ -370,18 +370,14 @@ load_prev_cache() {
 # 一次 find 拿到 $HOME 下所有软链的指向：Windows 上每次 readlink 约 48ms，逐个问几十次就是几秒
 build_link_target_map() {
     link_target_map=()
+    # 只在 Windows 预建全表：Git Bash 下每次 readlink 约 48ms，find -printf 一次扫完不走 fork。
+    # 非 Windows 不能逐个 readlink：$HOME 里常有上万无关软链（.deepinwine/.local/.cache 等），
+    # 逐个 fork 会卡几十秒；Linux/macOS 的 readlink 很便宜，交给 link_target_of 按需调用即可。
+    is_windows || return 0
     local p t
-    if is_windows; then
-        while IFS=$'\t' read -r p t; do
-            [[ -n $p ]] && link_target_map[$p]=$t
-        done < <(find "$HOME" -path "$backup_root" -prune -o -type l -printf '%p\t%l\n' 2>/dev/null)
-        return 0
-    fi
-    # BSD/macOS 的 find 没有 -printf：非 Windows 环境逐个 readlink（链接数量不多，开销可忽略）
-    while IFS= read -r -d '' p; do
-        t=$(readlink "$p" 2>/dev/null) || continue
-        link_target_map[$p]=$t
-    done < <(find "$HOME" -path "$backup_root" -prune -o -type l -print0 2>/dev/null)
+    while IFS=$'\t' read -r p t; do
+        [[ -n $p ]] && link_target_map[$p]=$t
+    done < <(find "$HOME" -path "$backup_root" -prune -o -type l -printf '%p\t%l\n' 2>/dev/null)
 }
 
 # 读软链指向：先查批量表，表里没有才 fork readlink
