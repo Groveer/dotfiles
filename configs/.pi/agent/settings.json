@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "theme": "tokyo-night",
   "defaultProvider": "groveer",
   "defaultModel": "group/flash",
@@ -12,13 +12,15 @@
     "npm:billion-context",
     "npm:pi-input-history",
     "npm:pi-ssh-remote",
-    "npm:pi-ui-extension"
+    "npm:pi-ui-extension",
+    "npm:@narumitw/pi-goal"
   ],
   "tuiMode": "fullscreen",
   "extensions": [],
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.17"
+    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.17",
+    "{\"source\":\"npm:@narumitw/pi-goal\",\"scope\":\"user\"}": "0.58.4"
   },
   "radiusIntroShown": true
 }
