@@ -19,7 +19,7 @@
   "extensions": [],
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.17",
+    "{\"source\":\"npm:pi-ssh-remote\",\"scope\":\"user\"}": "0.1.18",
     "{\"source\":\"npm:@narumitw/pi-goal\",\"scope\":\"user\"}": "0.58.4"
   },
   "radiusIntroShown": true
