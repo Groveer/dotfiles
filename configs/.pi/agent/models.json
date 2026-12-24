@@ -9,78 +9,11 @@
       },
       "models": [
         {
-          "id": "group/ultra",
-          "name": "Ultra",
+          "id": "group/auto",
+          "name": "Auto",
           "reasoning": true,
           "input": [
             "text"
-          ],
-          "contextWindow": 1050000,
-          "maxTokens": 128000,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        },
-        {
-          "id": "group/pro",
-          "name": "Pro",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "contextWindow": 1000000,
-          "maxTokens": 128000,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        },
-        {
-          "id": "group/flash",
-          "name": "Flash",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 1000000,
-          "maxTokens": 128000,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        },
-        {
-          "id": "group/lite",
-          "name": "Lite",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "contextWindow": 512000,
-          "maxTokens": 65535,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        },
-        {
-          "id": "group/test",
-          "name": "Test",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
           ],
           "contextWindow": 1000000,
           "maxTokens": 65535,
