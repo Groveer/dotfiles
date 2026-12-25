@@ -1,12 +1,9 @@
 {
   "providers": {
     "groveer": {
-      "baseUrl": "https://api.groveer.com/backend-api",
-      "api": "openai-codex-responses",
-      "apiKey": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF9ncm92ZWVyIn19.sig", // fake key
-      "headers": {
-        "x-api-key": "$AI_API_KEY"
-      },
+      "baseUrl": "https://api.groveer.com/v1",
+      "api": "openai-responses",
+      "apiKey": "$AI_API_KEY", // fake key
       "models": [
         {
           "id": "group/auto",
