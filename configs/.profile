@@ -84,3 +84,7 @@ fi
 if [ -d /opt/nvim-linux64/bin ]; then
     PATH="$PATH:/opt/nvim-linux64/bin"
 fi
+
+if command -v corepack >/dev/null 2&>1 then
+    export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-https://registry.npmmirror.com}"
+fi
